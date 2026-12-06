@@ -19,13 +19,13 @@ parts:
   # Parts below tiny_area_px at working resolution cannot receive confident ABSENT.
   tiny_area_px: 25
   # Parts at or above large_area_px use strictly own mask pixels + boundary band.
-  large_area_px: 4000
+  large_area_px: 15000
   roi_dilation_px: 8
   boundary_band_px: 3
 
 cues:
-  canny_low: 50
-  canny_high: 150
+  canny_low: 35
+  canny_high: 110
   chamfer_sigma_px: 3.0
   hog_cell_size: 8
   hog_nbins: 9
