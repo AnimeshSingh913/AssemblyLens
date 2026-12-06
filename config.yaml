@@ -1,0 +1,63 @@
+# AssemblyLens default configuration
+working_width: 1600
+random_seed: 42
+
+registration:
+  ecc_motion_type: affine        # affine | euclidean | translation
+  ecc_max_iter: 200
+  ecc_eps: 1.0e-6
+  ecc_edge_blur_ksize: 5
+  ecc_canny_low: 40
+  ecc_canny_high: 120
+  local_search_radius_px: 12
+  local_search_step_px: 2
+
+parts:
+  # Minimum mask area (at working resolution) to be considered visible.
+  # Note: tiny parts (18-100 px at ~4032px full res -> ~3-16 px at 1600px working res).
+  min_area_px: 2
+  # Parts below tiny_area_px at working resolution cannot receive confident ABSENT.
+  tiny_area_px: 25
+  # Parts at or above large_area_px use strictly own mask pixels + boundary band.
+  large_area_px: 4000
+  roi_dilation_px: 8
+  boundary_band_px: 3
+
+cues:
+  canny_low: 50
+  canny_high: 150
+  chamfer_sigma_px: 3.0
+  hog_cell_size: 8
+  hog_nbins: 9
+  null_samples: 200
+  null_exclusion_radius_px: 16
+  sibling_mad_k: 2.5
+  sibling_area_ratio_tol: 0.45
+  use_dino: false
+
+scoring:
+  weights:
+    contour: 0.30
+    structural: 0.35
+    null_z: 0.25
+    sibling: 0.10
+  dino_weight: 0.20
+  # Sigmoid scaling parameters for mapping z-score to [0, 1]
+  null_z_center: 1.5
+  null_z_scale: 1.5
+
+decision:
+  present_threshold: 0.56
+  absent_threshold: 0.40
+  # Tiny parts with confidence below absent_threshold are downgraded to UNCERTAIN
+  tiny_never_confident_absent: true
+
+viz:
+  overlay_alpha: 0.35
+  contour_thickness_fullres: 4
+  label_font_scale: 0.9
+  colors_rgb:
+    PRESENT: [34, 197, 94]       # green
+    ABSENT: [239, 68, 68]        # red
+    UNCERTAIN: [245, 158, 11]    # amber
+    NOT_VISIBLE: [148, 163, 184] # slate

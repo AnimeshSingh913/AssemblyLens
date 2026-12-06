@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Outputs and temporary artifacts
+outputs/
+*.zip
+
+# IDE
+.vscode/
+.idea/
